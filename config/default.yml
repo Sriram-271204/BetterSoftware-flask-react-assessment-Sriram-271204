@@ -4,6 +4,7 @@ server:
 is_server_running_behind_proxy: false
 
 mongodb:
+  uri: "mongodb://localhost:27017/sriramdb"
   connection_caching: true
 
 web_app_host: 'http://localhost:3000'
@@ -23,8 +24,4 @@ accounts:
     password: "testpassword"
 
 public:
-  authenticationMechanism: 'EMAIL' #or 'PHONE'
-  datadog:
-    enabled: 'false'
-
-BOOTSTRAP_APP: false
+  authentication

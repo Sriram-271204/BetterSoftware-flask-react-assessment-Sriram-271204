@@ -1,18 +1,23 @@
-mongodb:
-  uri: 'mongodb://localhost:27017/frm-boilerplate-test'
+app:
+  env: "testing"
 
+mongodb:
+  uri: "mongodb://localhost:27017/frm-boilerplate-test"
+
+# IMPORTANT: Temporal must NOT point to localhost in tests
 temporal:
-  server_address: 'localhost:7233'
+  server_address: "temporal-testing:7233"
 
 mailer:
-  default_email: 'DEFAULT_EMAIL'
-  default_email_name: 'DEFAULT_EMAIL_NAME'
-  forgot_password_mail_template_id: 'FORGOT_PASSWORD_MAIL_TEMPLATE_ID'
+  default_email: "test@example.com"
+  default_email_name: "Test Mailer"
+  forgot_password_mail_template_id: "TEST_TEMPLATE"
 
 sms:
-  enabled: false
+  enabled: true   # tests require SMS to be enabled for OTP
+  bypass_preferences: true
 
 public:
   default_otp:
-    enabled: false
-    code: '1234'
+    enabled: true
+    code: "1234"
